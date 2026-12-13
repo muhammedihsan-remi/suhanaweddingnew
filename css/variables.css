@@ -1,0 +1,28 @@
+:root {
+  /* Core Theme Colors from Video */
+  --bg-burgundy: #3b191e;
+  --bg-burgundy-deep: #291014;
+  --bg-burgundy-card: #482026;
+  --bg-parchment: #d7d2cc;
+  --bg-parchment-light: #e5e0da;
+
+  /* Accents & Borders */
+  --accent-gold: #b89f7d;
+  --accent-gold-soft: rgba(184, 159, 125, 0.45);
+  --wax-seal-bg: #c9c3bc;
+
+  /* Typography Colors */
+  --text-light: #e8e0d8;
+  --text-light-muted: #c8bcb4;
+  --text-dark: #432227;
+  --text-dark-muted: #69484d;
+
+  /* Fonts */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-sans: "Montserrat", sans-serif;
+
+  /* Layout & Transitions */
+  --max-width: 520px;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}

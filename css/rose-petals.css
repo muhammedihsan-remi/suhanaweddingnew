@@ -1,0 +1,13 @@
+/* =========================================================
+   FALLING RED ROSE PETALS OVERLAY
+   ========================================================= */
+#rosePetalsCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 800; /* 3D Ring Box Overlay (1500)-ന് താഴെ; ബോക്സ് തുറക്കുമ്പോൾ മാത്രം കാണാം */
+  pointer-events: none;
+  display: block;
+}

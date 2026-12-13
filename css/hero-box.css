@@ -1,0 +1,526 @@
+/* =========================================================
+   3D BESPOKE LUXURY VELVET & LEATHER RING BOX OVERLAY
+   ========================================================= */
+.ring-box-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1500; /* Above rose petals so Image 1 stays ultra-clean */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #170709;
+  transition: opacity 0.95s var(--ease-luxury), visibility 0.95s ease;
+}
+
+.ring-box-overlay.opened-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.velvet-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(112, 42, 52, 0.55) 0%, rgba(46, 15, 20, 0.85) 55%, #120507 100%);
+}
+
+.velvet-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(8, 2, 3, 0.78) 100%);
+  pointer-events: none;
+}
+
+.ring-box-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  padding: 20px;
+}
+
+.ring-box-3d {
+  position: relative;
+  width: min(315px, 82vw);
+  height: min(265px, 70vw);
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-luxury);
+}
+
+.ring-box-stage:hover .ring-box-3d {
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* Box Base: Deep Mahogany Leather Casing + 3D Bottom Thickness */
+.box-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #522126 0%, #341216 55%, #210a0d 100%);
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow:
+    0 10px 0 #1c080b,
+    0 12px 2px rgba(212, 188, 148, 0.18),
+    0 34px 60px rgba(0, 0, 0, 0.82),
+    inset 0 2px 3px rgba(255, 224, 192, 0.22);
+}
+
+.box-rim-gold {
+  position: absolute;
+  inset: 6px;
+  border-radius: 19px;
+  border: 1px solid rgba(212, 188, 148, 0.28);
+  pointer-events: none;
+}
+
+/* Plush Champagne Silk Cushion */
+.box-cushion {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 45%, #ebe5dc 0%, #cfc6ba 65%, #b5aa9c 100%);
+  border-radius: 15px;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 6px 18px rgba(34, 14, 18, 0.35),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.55);
+}
+
+/* Inner Gold-Foil Invitation Card */
+.inner-invite-card {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #f5f0e8, #e6dfd4);
+  padding: 8px;
+  box-shadow: 0 6px 16px rgba(26, 10, 12, 0.22);
+  transition: transform 1.1s var(--ease-luxury);
+}
+
+.ring-box-overlay.is-opening .inner-invite-card {
+  transform: translateY(-22px) scale(1.07);
+}
+
+.inner-card-border {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #b5976d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.card-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: #b5976d;
+  border-style: solid;
+}
+
+.card-corner.tl { top: 4px; left: 4px; border-width: 1px 0 0 1px; }
+.card-corner.tr { top: 4px; right: 4px; border-width: 1px 1px 0 0; }
+.card-corner.bl { bottom: 4px; left: 4px; border-width: 0 0 1px 1px; }
+.card-corner.br { bottom: 4px; right: 4px; border-width: 0 1px 1px 0; }
+
+.card-kicker-mini {
+  font-family: var(--font-sans);
+  font-size: 0.48rem;
+  letter-spacing: 0.22em;
+  color: #7c6248;
+  margin-bottom: 6px;
+}
+
+.script-invite-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.05rem;
+  color: #3b1c20;
+}
+
+.mini-diamond-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #b5976d;
+  font-size: 0.55rem;
+}
+
+.mini-diamond-line span {
+  width: 38px;
+  height: 1px;
+  background: #b5976d;
+}
+
+/* Realistic Metallic Gold & Pearl Clasp */
+.box-clasp {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 16px;
+  border-radius: 4px 4px 12px 12px;
+  background: linear-gradient(180deg, #f3dfb9 0%, #c49f66 55%, #7e5d30 100%);
+  border: 1px solid rgba(255, 240, 210, 0.55);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clasp-pearl {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #d9cbb8);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Hinged 3D Leather Lid */
+.box-lid {
+  position: absolute;
+  inset: 0;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 1.25s var(--ease-luxury);
+}
+
+.ring-box-overlay.is-opening .box-lid {
+  transform: rotateX(128deg);
+}
+
+.lid-outer,
+.lid-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  backface-visibility: hidden;
+}
+
+.lid-outer {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(138, 56, 66, 0.48), transparent 65%),
+    linear-gradient(155deg, #5a242a 0%, #3a1419 52%, #240a0e 100%);
+  padding: 15px;
+  box-shadow:
+    0 20px 38px rgba(0, 0, 0, 0.65),
+    inset 0 1.5px 2px rgba(255, 226, 195, 0.32),
+    inset 0 -3px 8px rgba(15, 4, 6, 0.6);
+  overflow: hidden;
+}
+
+/* Subtle Fine-Grain Leather Micro-Texture & Diagonal Lighting Sheen */
+.lid-leather-sheen {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0px, rgba(0, 0, 0, 0.06) 1px, transparent 1px, transparent 3px),
+    linear-gradient(125deg, rgba(255, 232, 204, 0.14) 0%, transparent 45%, rgba(0, 0, 0, 0.25) 100%);
+  pointer-events: none;
+}
+
+.lid-filigree-border {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(218, 194, 156, 0.72);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 4px rgba(42, 14, 18, 0.45),
+    inset 0 0 0 5px rgba(218, 194, 156, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lid-corners-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lid-crest-medallion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+
+.lid-inner {
+  background: linear-gradient(180deg, #e5dfd6, #cfc7bc);
+  transform: rotateX(180deg);
+  padding: 12px;
+  border: 9px solid #3c161b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lid-inner-frame {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(168, 140, 102, 0.55);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lid-debossed-text {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.28em;
+  color: rgba(74, 48, 42, 0.65);
+}
+
+.box-prompt-area {
+  margin-top: 32px;
+  text-align: center;
+  transition: opacity 0.4s ease;
+}
+
+.ring-box-overlay.is-opening .box-prompt-area {
+  opacity: 0;
+}
+
+.box-couple-preview {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.85rem;
+  color: #e8ddd0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  margin-bottom: 10px;
+}
+
+.box-tap-hint {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  color: #d4bc94;
+  animation: pulseHint 2.2s infinite ease-in-out;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* =========================================================
+   GRAND ARCHITECTURAL ARCHWAY HERO (UNCLIPPED & CLEAN)
+   ========================================================= */
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 34%, #6a3238 0%, #3b191e 56%, #1c090c 100%);
+  overflow: hidden;
+  padding: 58px 20px 44px; /* Generous top padding so arch dome is 100% visible */
+}
+
+.hero-ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(45px);
+}
+
+.hero-ambient-glow.top-glow {
+  top: 6%;
+  width: 280px;
+  height: 220px;
+  background: rgba(218, 184, 134, 0.14);
+}
+
+.hero-ambient-glow.bottom-glow {
+  bottom: 8%;
+  width: 340px;
+  height: 140px;
+  background: rgba(218, 165, 110, 0.12);
+}
+
+.arch-side-drapes {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  background: linear-gradient(90deg, rgba(18, 6, 8, 0.75), transparent);
+  pointer-events: none;
+}
+
+.arch-side-drapes.left { left: 0; }
+.arch-side-drapes.right { right: 0; transform: scaleX(-1); }
+
+.hero-arch-architecture {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Double Golden Archway */
+.hero-golden-arch {
+  position: relative;
+  width: min(325px, 82vw);
+  min-height: 415px;
+  border: 1.5px solid #d4bc94;
+  border-radius: 185px 185px 0 0;
+  padding: 9px;
+  background: linear-gradient(180deg, rgba(88, 41, 47, 0.58) 0%, rgba(40, 16, 20, 0.85) 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    inset 0 0 36px rgba(212, 188, 148, 0.12);
+}
+
+.arch-apex-ornament {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #482025;
+  padding: 0 8px;
+  font-size: 0.65rem;
+  color: #d4bc94;
+}
+
+.hero-arch-inner {
+  width: 100%;
+  height: 100%;
+  min-height: 394px;
+  border: 1px solid rgba(212, 188, 148, 0.45);
+  border-radius: 176px 176px 0 0;
+  padding: 44px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-rings-icon {
+  margin-bottom: 20px;
+}
+
+.hero-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  line-height: 1.85;
+  color: var(--text-light-muted);
+  margin-bottom: 16px;
+}
+
+.hero-couple-names {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(2.75rem, 8.5vw, 3.65rem);
+  line-height: 1.06;
+  color: #f4ede4;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-couple-names .amp {
+  font-size: 1.65rem;
+  color: #d4bc94;
+  margin: 4px 0;
+}
+
+/* Cleanly Separated Date & Venue Below the Arch */
+.hero-bottom-meta {
+  margin-top: 24px;
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  width: 100%;
+}
+
+.hero-meta-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #d4bc94;
+  margin-bottom: 10px;
+}
+
+.hero-meta-divider span {
+  width: 56px;
+  height: 1px;
+  background: rgba(212, 188, 148, 0.5);
+}
+
+.hero-meta-divider i {
+  font-style: normal;
+  font-size: 0.55rem;
+}
+
+.hero-date-script {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.95rem, 6vw, 2.45rem);
+  letter-spacing: 0.03em;
+  color: #f4ede4;
+  line-height: 1.2;
+}
+
+.hero-venue-caps {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  color: #d4bc94;
+  margin-top: 8px;
+}
+
+.scroll-cue {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.scroll-cue span {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, #d4bc94, transparent);
+  animation: scrollPulse 2s infinite ease-in-out;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+  50% { opacity: 0.95; transform: scaleY(1); }
+}
+
+/* Staggered Entrance After Box Opens */
+.hero-section .reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s var(--ease-luxury), transform 0.9s var(--ease-luxury);
+}
+
+.hero-section.is-revealed .reveal-item:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.15s; }
+.hero-section.is-revealed .reveal-item:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.35s; }
+.hero-section.is-revealed .reveal-item:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.55s; }
+.hero-section.is-revealed .hero-bottom-meta.reveal-item { opacity: 1; transform: none; transition-delay: 0.75s; }

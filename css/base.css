@@ -1,0 +1,204 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-serif);
+  background-color: var(--bg-burgundy);
+  color: var(--text-light);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Velvet & Paper Grain Texture */
+.section-burgundy {
+  position: relative;
+  background-color: var(--bg-burgundy);
+  background-image: radial-gradient(circle at 50% 20%, rgba(92, 39, 47, 0.45), rgba(29, 11, 14, 0.88));
+  color: var(--text-light);
+  padding: 76px 20px;
+  text-align: center;
+}
+
+.section-parchment {
+  position: relative;
+  background-color: var(--bg-parchment);
+  background-image: radial-gradient(circle at 50% 30%, rgba(242, 238, 233, 0.58), rgba(196, 189, 181, 0.42));
+  color: var(--text-dark);
+  padding: 76px 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.narrow-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Diamond Divider Ornament */
+.diamond-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: var(--accent-gold);
+}
+
+.diamond-divider span {
+  display: block;
+  width: 68px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.diamond-divider i {
+  font-style: normal;
+  font-size: 0.65rem;
+}
+
+.diamond-divider.dark {
+  color: var(--text-dark);
+}
+
+/* Editorial Section Headings */
+.section-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 4.5vw, 2.3rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 34px;
+}
+
+.section-heading.light {
+  color: var(--text-light);
+}
+
+.section-heading.dark {
+  color: var(--text-dark);
+}
+
+/* Buttons */
+.subtle-link-btn {
+  background: none;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+  margin-top: 26px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.subtle-link-btn.light {
+  color: var(--text-light-muted);
+}
+
+.subtle-link-btn:hover {
+  opacity: 0.72;
+}
+
+.btn-solid-burgundy,
+.btn-outline-burgundy,
+.btn-outline-cream {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.btn-solid-burgundy {
+  background: var(--bg-burgundy-card);
+  color: var(--text-light);
+  border: 1px solid var(--bg-burgundy-card);
+}
+
+.btn-solid-burgundy:hover {
+  background: var(--bg-burgundy-deep);
+}
+
+.btn-outline-burgundy {
+  background: transparent;
+  color: var(--text-dark);
+  border: 1px solid rgba(67, 34, 39, 0.45);
+}
+
+.btn-outline-burgundy:hover {
+  background: rgba(67, 34, 39, 0.08);
+}
+
+.btn-outline-cream {
+  background: transparent;
+  color: var(--text-light);
+  border: 1px solid var(--accent-gold-soft);
+  width: 100%;
+  margin-top: 22px;
+}
+
+.btn-outline-cream:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Floating Music Button */
+.music-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 950;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 188, 148, 0.55);
+  background: rgba(41, 16, 20, 0.78);
+  backdrop-filter: blur(8px);
+  color: #e8e0d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.music-btn:hover {
+  transform: scale(1.06);
+}
+
+.music-slash {
+  position: absolute;
+  width: 22px;
+  height: 1.5px;
+  background: #e8e0d8;
+  transform: rotate(-45deg);
+  transition: opacity 0.25s ease;
+}
+
+.music-btn.playing .music-slash {
+  opacity: 0;
+}
