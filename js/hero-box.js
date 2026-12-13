@@ -34,7 +34,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (letterBackPhoto) letterBackPhoto.src = WEDDING_CONFIG.letterBackPhoto;
 
   const venuePhoto = document.getElementById("venuePhoto");
-  if (venuePhoto) venuePhoto.src = WEDDING_CONFIG.venuePhoto;
+  if (venuePhoto && WEDDING_CONFIG.venuePhoto) {
+    venuePhoto.src = WEDDING_CONFIG.venuePhoto;
+  }
 
   const footerCouplePhoto = document.getElementById("footerCouplePhoto");
   if (footerCouplePhoto) footerCouplePhoto.src = WEDDING_CONFIG.footerCouplePhoto;
@@ -42,7 +44,83 @@ document.addEventListener("DOMContentLoaded", () => {
   const directionsBtn = document.getElementById("directionsBtn");
   if (directionsBtn) directionsBtn.href = WEDDING_CONFIG.googleMapsUrl;
 
-  // 2. 3D Luxury Ring Box Opening Sequence & Subtle Pointer Tilt
+  // 2. Automatic Background Music & Clean Toggle Control
+  const musicBtn = document.getElementById("musicToggle");
+  const bgAudio = document.getElementById("bgAudio");
+  let userManuallyPaused = false;
+  let autoPlayStarted = false;
+
+  function syncMusicButtonState() {
+    if (!musicBtn || !bgAudio) return;
+    if (!bgAudio.paused && !bgAudio.ended) {
+      musicBtn.classList.add("playing");
+    } else {
+      musicBtn.classList.remove("playing");
+    }
+  }
+
+  function removeFirstTouchListeners() {
+    document.removeEventListener("pointerdown", handleFirstInteraction, true);
+    document.removeEventListener("touchstart", handleFirstInteraction, true);
+    document.removeEventListener("keydown", handleFirstInteraction, true);
+  }
+
+  function tryAutoPlayMusic() {
+    if (!bgAudio || userManuallyPaused || autoPlayStarted) return;
+    bgAudio.volume = 0.85;
+    const playPromise = bgAudio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          autoPlayStarted = true;
+          removeFirstTouchListeners();
+          syncMusicButtonState();
+        })
+        .catch(() => {
+          // Browser requires first user tap before audio can play
+          syncMusicButtonState();
+        });
+    }
+  }
+
+  function handleFirstInteraction(e) {
+    // Ignore if the user specifically tapped the mute/music button
+    if (e.target && e.target.closest("#musicToggle")) return;
+    tryAutoPlayMusic();
+  }
+
+  // Attempt immediate autoplay as soon as website opens
+  tryAutoPlayMusic();
+
+  // Fallback: Start immediately on the very first touch/tap anywhere on the page
+  document.addEventListener("pointerdown", handleFirstInteraction, { capture: true, passive: true });
+  document.addEventListener("touchstart", handleFirstInteraction, { capture: true, passive: true });
+  document.addEventListener("keydown", handleFirstInteraction, { capture: true });
+
+  if (bgAudio) {
+    bgAudio.addEventListener("play", syncMusicButtonState);
+    bgAudio.addEventListener("pause", syncMusicButtonState);
+  }
+
+  // Stop / Resume cleanly when clicking the top-right Music Button
+  if (musicBtn && bgAudio) {
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!bgAudio.paused) {
+        userManuallyPaused = true;
+        bgAudio.pause();
+        syncMusicButtonState();
+      } else {
+        userManuallyPaused = false;
+        autoPlayStarted = true;
+        removeFirstTouchListeners();
+        bgAudio.volume = 0.85;
+        bgAudio.play().then(syncMusicButtonState).catch(syncMusicButtonState);
+      }
+    });
+  }
+
+  // 3. 3D Luxury Ring Box Opening Sequence & Subtle Pointer Tilt
   const overlay = document.getElementById("ringBoxOverlay");
   const stage = document.getElementById("ringBoxStage");
   const ringBox3D = document.getElementById("ringBox3D");
@@ -69,7 +147,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ringBox3D) ringBox3D.style.transform = "";
     overlay.classList.add("is-opening");
 
-    startAmbientMusic();
+    // Ensure music starts when entering the invitation
+    tryAutoPlayMusic();
 
     setTimeout(() => {
       overlay.classList.add("opened-hidden");
@@ -87,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. 3D Flip Letter Card Interaction
+  // 4. 3D Flip Letter Card Interaction
   const flipCard = document.getElementById("flipLetterCard");
   const flipTriggerText = document.getElementById("flipTriggerText");
 
@@ -97,68 +176,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (flipCard) flipCard.addEventListener("click", toggleFlipCard);
   if (flipTriggerText) flipTriggerText.addEventListener("click", toggleFlipCard);
-
-  // 4. Background Music Controller
-  const musicBtn = document.getElementById("musicToggle");
-  const bgAudio = document.getElementById("bgAudio");
-  let isPlaying = false;
-  let audioCtx = null;
-  let chimeTimer = null;
-
-  function playSoftPianoNote(freq) {
-    if (!audioCtx) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContext();
-    }
-    if (audioCtx.state === "suspended") audioCtx.resume();
-
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.4);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 2.5);
-  }
-
-  function startAmbientMusic() {
-    if (isPlaying) return;
-    isPlaying = true;
-    musicBtn.classList.add("playing");
-
-    bgAudio.play().catch(() => {
-      const notes = [261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63];
-      let idx = 0;
-      playSoftPianoNote(notes[idx++]);
-      chimeTimer = setInterval(() => {
-        if (!isPlaying) return;
-        playSoftPianoNote(notes[idx % notes.length]);
-        idx++;
-      }, 950);
-    });
-  }
-
-  function stopAmbientMusic() {
-    isPlaying = false;
-    musicBtn.classList.remove("playing");
-    bgAudio.pause();
-    if (chimeTimer) {
-      clearInterval(chimeTimer);
-      chimeTimer = null;
-    }
-  }
-
-  musicBtn.addEventListener("click", () => {
-    if (isPlaying) {
-      stopAmbientMusic();
-    } else {
-      startAmbientMusic();
-    }
-  });
 });
