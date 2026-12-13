@@ -39,7 +39,7 @@ const WEDDING_CONFIG = {
   letterMessage:
     "We are getting married and we would love to share this day with the people closest to us. It would mean the world to see you there.",
   letterBackPhoto:
-    "assets/images/letter.jpg",
+    "assets/images/letter.png",
 
   // 6. Winding Timeline Schedule ("THE DAY")
   timelineEvents: [
